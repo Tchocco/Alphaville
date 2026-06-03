@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alphavile - B651 | Escala de Serviço</title>
+<style>
+  :root{
+    --bg-1:#0f172a;
+    --bg-2:#1e293b;
+    --card:#ffffff;
+    --card-soft:#f8fafc;
+    --text:#0f172a;
+    --text-soft:#475569;
+    --muted:#94a3b8;
+    --primary:#6366f1;
+    --primary-2:#8b5cf6;
+    --accent:#06b6d4;
+    --success:#10b981;
+    --warn:#f59e0b;
+    --danger:#ef4444;
+    --leader:#f59e0b;
+    --off:#ef4444;
+    --border:#e2e8f0;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+    --shadow:0 10px 30px -10px rgba(15,23,42,.25);
+    --shadow-lg:0 20px 50px -15px rgba(99,102,241,.35);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Inter',Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 0% 0%, rgba(139,92,246,.25), transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, rgba(6,182,212,.18), transparent 60%),
+      linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    color:var(--text);
+    min-height:100vh;
+    padding:24px 16px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:1100px;margin:0 auto}
+
+  /* HEADER */
+  header.hero{
+    text-align:center;
+    color:#fff;
+    padding:36px 16px 28px;
+    margin-bottom:24px;
+  }
+  .brand-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    padding:6px 14px;border-radius:999px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:#cbd5e1;backdrop-filter:blur(8px);
+  }
+  h1.title{
+    font-size:clamp(28px,5vw,46px);
+    font-weight:800;
+    margin-top:14px;
+    background:linear-gradient(135deg,#fff,#c7d2fe 60%,#a5f3fc);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:-.02em;
+  }
+  .subtitle{
+    margin-top:10px;color:#cbd5e1;font-size:clamp(15px,2.2vw,18px);font-weight:500;
+  }
+  .period{
+    margin-top:6px;color:#94a3b8;font-size:13px;
+  }
+
+  /* TOOLBAR */
+  .toolbar{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:1fr 1fr auto auto;
+    gap:12px;
+    align-items:end;
+    margin-bottom:22px;
+  }
+  .field label{
+    display:block;font-size:12px;font-weight:600;
+    color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;
+  }
+  .field select, .field input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1.5px solid var(--border);
+    background:#fff;
+    font-size:15px;color:var(--text);
+    transition:.2s;
+    appearance:none;
+  }
+  .field select:focus,.field input:focus{
+    outline:none;border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(99,102,241,.15);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 18px;
+    border-radius:12px;
+    border:none;cursor:pointer;
+    font-size:14px;font-weight:600;
+    transition:transform .15s,box-shadow .2s,filter .2s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .btn:active{transform:translateY(0)}
+  .btn-wa{
+    background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;
+    box-shadow:0 8px 20px -8px rgba(37,211,102,.6);
+  }
+  .btn-edit{
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;
+    box-shadow:0 8px 20px -8px rgba(99,102,241,.6);
+  }
+  .btn-ghost{
+    background:#f1f5f9;color:var(--text);border:1.5px solid var(--border);
+  }
+  .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+  .btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+
+  /* DAY CARD */
+  .day-card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    animation:fadeUp .4s ease;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .day-header{
+    padding:22px 24px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    color:#fff;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  .day-header h2{font-size:clamp(18px,3vw,24px);font-weight:700;letter-spacing:-.01em}
+  .day-header .date-chip{
+    background:rgba(255,255,255,.18);
+    padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;
+    border:1px solid rgba(255,255,255,.25);
+  }
+  .day-body{padding:18px 20px 24px}
+
+  .section-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;
+    color:var(--text-soft);
+    text-transform:uppercase;letter-spacing:.1em;
+    margin:18px 0 10px;
+  }
+  .section-title .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+  .section-title.leaders .dot{background:var(--leader)}
+  .section-title.off .dot{background:var(--off)}
+
+  .time-block{
+    background:var(--card-soft);
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    transition:.2s;
+  }
+  .time-block:hover{box-shadow:var(--shadow-sm);transform:translateX(2px)}
+  .time-block.leader{border-left-color:var(--leader);background:linear-gradient(180deg,#fffbeb,#fff)}
+  .time-block.off{border-left-color:var(--off);background:linear-gradient(180deg,#fef2f2,#fff)}
+  .time-label{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:700;color:var(--primary);
+    background:rgba(99,102,241,.1);
+    padding:4px 10px;border-radius:999px;
+    margin-bottom:8px;
+  }
+  .leader .time-label{color:#b45309;background:rgba(245,158,11,.15)}
+  .off .time-label{color:#b91c1c;background:rgba(239,68,68,.12)}
+  .people{display:flex;flex-wrap:wrap;gap:6px}
+  .person{
+    background:#fff;border:1px solid var(--border);
+    padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500;
+    color:var(--text);
+    transition:.15s;
+  }
+  .person:hover{border-color:var(--primary);color:var(--primary)}
+  .leader .person:hover{border-color:var(--leader);color:#b45309}
+  .off .person{background:#fff;color:var(--text-soft);text-decoration:line-through}
+
+  /* EDIT MODAL */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(15,23,42,.6);
+    display:none;align-items:flex-start;justify-content:center;
+    z-index:50;padding:20px;overflow-y:auto;
+    backdrop-filter:blur(4px);
+  }
+  .modal-backdrop.open{display:flex;animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:#fff;border-radius:var(--radius);
+    max-width:720px;width:100%;
+    box-shadow:var(--shadow-lg);
+    overflow:hidden;margin:auto;
+  }
+  .modal-header{
+    padding:20px 24px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    color:#fff;display:flex;justify-content:space-between;align-items:center;
+  }
+  .modal-header h3{font-size:18px;font-weight:700}
+  .modal-body{padding:22px 24px;max-height:65vh;overflow-y:auto}
+  .modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+  .close-x{background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px}
+  .edit-textarea{
+    width:100%;min-height:380px;
+    border:1.5px solid var(--border);border-radius:12px;
+    padding:14px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13px;
+    line-height:1.6;resize:vertical;
+  }
+  .edit-textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(99,102,241,.15)}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+  /* TOAST */
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:#0f172a;color:#fff;padding:14px 22px;border-radius:12px;
+    box-shadow:var(--shadow-lg);font-weight:500;font-size:14px;
+    z-index:100;opacity:0;transition:.35s cubic-bezier(.34,1.56,.64,1);
+    display:flex;align-items:center;gap:10px;max-width:90vw;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast.success{background:linear-gradient(135deg,#10b981,#059669)}
+  .toast.error{background:linear-gradient(135deg,#ef4444,#dc2626)}
+
+  /* FOOTER */
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:32px}
+
+  /* RESPONSIVE */
+  @media(max-width:720px){
+    body{padding:16px 12px 60px}
+    .toolbar{grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+    .toolbar .btn{grid-column:span 1}
+    .day-header{padding:18px}
+    .day-body{padding:14px}
+    .time-block{padding:12px 14px}
+  }
+  @media(max-width:420px){
+    .toolbar{grid-template-columns:1fr}
+    .toolbar .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <span class="brand-badge">● Equipe Operacional</span>
+    <h1 class="title">Alphavile - B651</h1>
+    <p class="subtitle">Escala de Serviço Semanal</p>
+    <p class="period" id="periodLabel">Junho a Setembro de 2026</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="field">
+      <label for="weekSelect">📅 Semana</label>
+      <select id="weekSelect"></select>
+    </div>
+    <div class="field">
+      <label for="daySelect">📌 Escolher dia</label>
+      <select id="daySelect"></select>
+    </div>
+    <button class="btn btn-wa" id="waBtn" title="Enviar para WhatsApp">
+      📲 Enviar para WhatsApp
+    </button>
+    <button class="btn btn-edit" id="editBtn" title="Editar escala">
+      ✏️ Editar
+    </button>
+  </div>
+
+  <main id="dayContainer"></main>
+
+  <footer>
+    Alphavile - B651 · Escala gerada automaticamente · Salva localmente no navegador
+  </footer>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Editar escala</h3>
+      <button class="close-x" id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="editArea" class="edit-textarea" spellcheck="false"></textarea>
+      <p class="hint">
+        Formato: comece com <b>HORÁRIO</b> em uma linha (ex: <b>06:00</b>) e liste os nomes abaixo, um por linha.<br>
+        Use as seções <b>LÍDERES:</b> e <b>FOLGAS:</b> para separar líderes e folgas. Alterações são salvas localmente.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="resetBtn">↺ Restaurar padrão</button>
+      <button class="btn btn-ghost" id="cancelBtn">Cancelar</button>
+      <button class="btn btn-success" id="saveBtn">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ALPHAVILE - B651 · Escala Automatizada
+   ============================================================ */
+
+// Escala base (semana 01-06 junho 2026, Seg a Sáb)
+const BASE_SCHEDULE = {
+  // 0=domingo (sem escala), 1=segunda, ..., 6=sábado
+  1: { // SEGUNDA
+    shifts: [
+      { time: "06:00", people: ["Ana","Constantino"] },
+      { time: "06:50", people: ["Daniela","Célia Campos","Rainara"] },
+      { time: "07:00", people: ["Phelipe"] },
+      { time: "08:00", people: ["Gideon"] },
+      { time: "09:00", people: ["Keven"] },
+      { time: "12:00", people: ["Alenise"] },
+      { time: "13:00", people: ["Emily"] },
+      { time: "14:00", people: ["Simone","Leticia","Cátia","Karine"] },
+    ],
+    leaders: [
+      { time: "06:50", people: ["Angela"] },
+      { time: "12:00", people: ["Keila"] },
+      { time: "14:00", people: ["Maria"] },
+    ],
+    off: ["Josania","Helena","Raiane"]
+  },
+  2: { // TERÇA
+    shifts: [
+      { time: "06:00", people: ["Ana"] },
+      { time: "06:50", people: ["Daniela","Célia Campos","Josania"] },
+      { time: "07:00", people: ["Phelipe"] },
+      { time: "08:00", people: ["Gideon","Keven"] },
+      { time: "09:00", people: ["Raiane"] },
+      { time: "13:20", people: ["Helena","Alenise"] },
+      { time: "14:00", people: ["Simone","Cátia","Karine"] },
+    ],
+    leaders: [
+      { time: "06:50", people: ["Angela"] },
+      { time: "12:00", people: ["Keila"] },
+      { time: "14:00", people: ["Maria"] },
+    ],
+    off: ["Constantino","Letícia","Rainara","Emily"]
+  },
+  3: { // QUARTA
+    shifts: [
+      { time: "06:00", people: ["Ana","Constantino"] },
+      { time: "06:50", people: ["Daniela","Josania","Phelipe"] },
+      { time: "08:00", people: ["Rainara","Gideon","Keven"] },
+      { time: "09:00", people: ["Raiane"] },
+      { time: "13:00", people: ["Alenise","Emily"] },
+      { time: "14:00", people: ["Leticia","Helena","Karine","Cátia"] },
+    ],
+    leaders: [
+      { time: "06:50", people: ["Angela"] },
+      { time: "12:00", people: ["Maria"] },
+    ],
+    off: ["Célia Campos","Simone","Keila"]
+  },
+  4: { // QUINTA
+    shifts: [
+      { time: "06:00", people: ["Ana","Constantino"] },
+      { time: "06:50", people: ["Célia Campos","Josania","Phelipe"] },
+      { time: "08:00", people: ["Rainara","Gideon"] },
+      { time: "09:00", people: ["Raiane"] },
+      { time: "12:00", people: ["Alenise"] },
+      { time: "13:20", people: ["Emily","Helena"] },
+      { time: "14:00", people: ["Leticia","Simone","Karine"] },
+    ],
+    leaders: [
+      { time: "06:50", people: ["Angela"] },
+      { time: "12:00", people: ["Keila"] },
+    ],
+    off: ["Daniela","Maria","Cátia","Keven"]
+  },
+  5: { // SEXTA
+    shifts: [
+      { time: "06:00", people: ["Constantino"] },
+      { time: "06:50", people: ["Daniela","Célia Campos","Josania","Phelipe"] },
+      { time: "08:00", people: ["Rainara","Gideon","Keven"] },
+      { time: "09:00", people: ["Raiane"] },
+      { time: "13:20", people: ["Helena","Emily"] },
+      { time: "14:00", people: ["Simone","Letícia","Cátia"] },
+    ],
+    leaders: [
+      { time: "07:50", people: ["Keila"] },
+      { time: "12:00", people: ["Maria"] },
+    ],
+    off: ["Angela","Ana","Alenise","Karine"]
+  },
+  6: { // SÁBADO
+    shifts: [
+      { time: "06:00", people: ["Constantino","Ana"] },
+      { time: "06:50", people: ["Célia Campos","Daniela","Phelipe","Josania"] },
+      { time: "08:00", people: ["Rainara","Gideon","Keven"] },
+      { time: "09:00", people: ["Raiane"] },
+      { time: "12:00", people: ["Alenise"] },
+      { time: "13:20", people: ["Helena","Emily"] },
+      { time: "14:00", people: ["Simone","Letícia","Cátia","Karine"] },
+    ],
+    leaders: [
+      { time: "06:50", people: ["Angela"] },
+      { time: "12:00", people: ["Keila"] },
+      { time: "14:00", people: ["Maria"] },
+    ],
+    off: []
+  }
+};
+
+const WEEKDAYS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const WEEKDAYS_SHORT = ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+const STORAGE_KEY = "alphavile_b651_overrides_v1";
+
+/* Gera todos os dias úteis (Seg-Sáb) de Junho a Setembro de 2026 */
+function generateAllDays(){
+  const days = [];
+  const start = new Date(2026,5,1); // 1 jun 2026
+  const end = new Date(2026,8,30);  // 30 set 2026
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+    const dow = d.getDay();
+    if(dow===0) continue; // pula domingos
+    days.push(new Date(d));
+  }
+  return days;
+}
+
+const ALL_DAYS = generateAllDays();
+
+/* Agrupa dias por semana (segunda como início) */
+function groupByWeek(days){
+  const weeks = [];
+  let current = [];
+  days.forEach(d=>{
+    if(d.getDay()===1 && current.length){ weeks.push(current); current=[]; }
+    current.push(d);
+  });
+  if(current.length) weeks.push(current);
+  return weeks;
+}
+const WEEKS = groupByWeek(ALL_DAYS);
+
+/* Formatação */
+function fmtDate(d){
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  return `${dd}/${mm}/${d.getFullYear()}`;
+}
+function fmtDateLong(d){
+  return `${fmtDate(d)} · ${WEEKDAYS[d.getDay()]}`;
+}
+function dateKey(d){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+/* Overrides (localStorage) */
+function loadOverrides(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}"); }catch{return {}}
+}
+function saveOverrides(o){ localStorage.setItem(STORAGE_KEY, JSON.stringify(o)); }
+
+/* Obtém escala de um dia (com override aplicado) */
+function getSchedule(d){
+  const ov = loadOverrides();
+  const k = dateKey(d);
+  if(ov[k]) return ov[k];
+  return JSON.parse(JSON.stringify(BASE_SCHEDULE[d.getDay()]));
+}
+
+/* ============================================================
+   UI Rendering
+   ============================================================ */
+const dayContainer = document.getElementById('dayContainer');
+const daySelect = document.getElementById('daySelect');
+const weekSelect = document.getElementById('weekSelect');
+
+/* Popula select de semanas */
+WEEKS.forEach((w,i)=>{
+  const first = w[0], last = w[w.length-1];
+  const opt = document.createElement('option');
+  opt.value = i;
+  opt.textContent = `Semana ${i+1} · ${fmtDate(first)} → ${fmtDate(last)}`;
+  weekSelect.appendChild(opt);
+});
+
+/* Popula select de dias com base na semana */
+function populateDaySelect(weekIdx){
+  daySelect.innerHTML = "";
+  WEEKS[weekIdx].forEach(d=>{
+    const opt = document.createElement('option');
+    opt.value = dateKey(d);
+    opt.textContent = `${fmtDate(d)} · ${WEEKDAYS_SHORT[d.getDay()]}`;
+    daySelect.appendChild(opt);
+  });
+}
+
+/* Renderiza o dia selecionado */
+function renderDay(){
+  const k = daySelect.value;
+  const [y,m,dd] = k.split('-').map(Number);
+  const d = new Date(y,m-1,dd);
+  const sch = getSchedule(d);
+
+  const shiftsHtml = sch.shifts.map(s=>`
+    <div class="time-block">
+      <span class="time-label">⏰ ${s.time}</span>
+      <div class="people">${s.people.map(p=>`<span class="person">${escapeHtml(p)}</span>`).join('')}</div>
+    </div>`).join('');
+
+  const leadersHtml = (sch.leaders||[]).map(s=>`
+    <div class="time-block leader">
+      <span class="time-label">⭐ ${s.time}</span>
+      <div class="people">${s.people.map(p=>`<span class="person">${escapeHtml(p)}</span>`).join('')}</div>
+    </div>`).join('');
+
+  const offHtml = (sch.off && sch.off.length) ? `
+    <div class="time-block off">
+      <span class="time-label">🌙 Folga</span>
+      <div class="people">${sch.off.map(p=>`<span class="person">${escapeHtml(p)}</span>`).join('')}</div>
+    </div>` : '';
+
+  dayContainer.innerHTML = `
+    <div class="day-card">
+      <div class="day-header">
+        <h2>${WEEKDAYS[d.getDay()].toUpperCase()}</h2>
+        <span class="date-chip">📅 ${fmtDate(d)}</span>
+      </div>
+      <div class="day-body">
+        <div class="section-title"><span class="dot"></span> Escala</div>
+        ${shiftsHtml}
+        ${leadersHtml ? `<div class="section-title leaders"><span class="dot"></span> Líderes</div>${leadersHtml}` : ''}
+        ${offHtml ? `<div class="section-title off"><span class="dot"></span> Folgas</div>${offHtml}` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* ============================================================
+   Geração do texto WhatsApp
+   ============================================================ */
+function buildWhatsAppText(d){
+  const sch = getSchedule(d);
+  const diaSem = WEEKDAYS[d.getDay()];
+  let txt = `*_Escala ${diaSem} ${fmtDate(d).replaceAll('/','.')}_*\n\n`;
+  sch.shifts.forEach(s=>{
+    txt += `*${s.time}*\n`;
+    s.people.forEach(p=> txt += `${p}\n`);
+    txt += `\n`;
+  });
+  if(sch.leaders && sch.leaders.length){
+    txt += `*Líderes:*\n\n`;
+    sch.leaders.forEach(s=>{
+      txt += `_*${s.time}*_\n`;
+      s.people.forEach(p=> txt += `${p}\n`);
+      txt += `\n`;
+    });
+  }
+  if(sch.off && sch.off.length){
+    txt += `*Folgas:*\n`;
+    sch.off.forEach(p=> txt += `${p}\n`);
+  }
+  return txt.trim();
+}
+
+/* ============================================================
+   Editor (texto livre simples)
+   ============================================================ */
+const modal = document.getElementById('modal');
+const editArea = document.getElementById('editArea');
+const modalTitle = document.getElementById('modalTitle');
+
+function scheduleToText(sch){
+  let t = "";
+  sch.shifts.forEach(s=>{
+    t += s.time + "\n";
+    s.people.forEach(p=> t += p + "\n");
+    t += "\n";
+  });
+  if(sch.leaders && sch.leaders.length){
+    t += "LÍDERES:\n";
+    sch.leaders.forEach(s=>{
+      t += s.time + "\n";
+      s.people.forEach(p=> t += p + "\n");
+      t += "\n";
+    });
+  }
+  if(sch.off && sch.off.length){
+    t += "FOLGAS:\n";
+    sch.off.forEach(p=> t += p + "\n");
+  }
+  return t.trim();
+}
+
+function textToSchedule(text){
+  const lines = text.split('\n').map(l=>l.trim());
+  let mode = "shifts"; // shifts|leaders|off
+  const out = { shifts:[], leaders:[], off:[] };
+  let current = null;
+  const isTime = s => /^\d{1,2}:\d{2}$/.test(s);
+  for(const line of lines){
+    if(!line){ current = null; continue; }
+    const upper = line.toUpperCase().replace(':','').trim();
+    if(upper==='LÍDERES' || upper==='LIDERES'){ mode='leaders'; current=null; continue; }
+    if(upper==='FOLGAS' || upper==='FOLGA'){ mode='off'; current=null; continue; }
+    if(isTime(line)){
+      current = { time: line, people: [] };
+      if(mode==='shifts') out.shifts.push(current);
+      else if(mode==='leaders') out.leaders.push(current);
+      continue;
+    }
+    if(mode==='off'){ out.off.push(line); }
+    else if(current){ current.people.push(line); }
+  }
+  return out;
+}
+
+function openEditor(){
+  const k = daySelect.value;
+  const [y,m,dd] = k.split('-').map(Number);
+  const d = new Date(y,m-1,dd);
+  modalTitle.textContent = `Editar escala · ${fmtDateLong(d)}`;
+  editArea.value = scheduleToText(getSchedule(d));
+  modal.classList.add('open');
+}
+function closeEditor(){ modal.classList.remove('open'); }
+
+function saveEditor(){
+  const k = daySelect.value;
+  const ov = loadOverrides();
+  try{
+    ov[k] = textToSchedule(editArea.value);
+    saveOverrides(ov);
+    closeEditor();
+    renderDay();
+    toast('Escala salva com sucesso!','success');
+  }catch(e){
+    toast('Erro ao salvar. Verifique o formato.','error');
+  }
+}
+
+function resetDay(){
+  const k = daySelect.value;
+  const ov = loadOverrides();
+  delete ov[k];
+  saveOverrides(ov);
+  const [y,m,dd] = k.split('-').map(Number);
+  editArea.value = scheduleToText(BASE_SCHEDULE[new Date(y,m-1,dd).getDay()]);
+  toast('Padrão restaurado. Clique em Salvar para confirmar.','success');
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+let toastTimer;
+function toast(msg, type='success'){
+  const el = document.getElementById('toast');
+  el.textContent = (type==='success'?'✅ ':'⚠️ ') + msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 3000);
+}
+
+/* ============================================================
+   WhatsApp
+   ============================================================ */
+function sendWhatsApp(){
+  const k = daySelect.value;
+  const [y,m,dd] = k.split('-').map(Number);
+  const d = new Date(y,m-1,dd);
+  const text = buildWhatsAppText(d);
+  const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank');
+  toast('Abrindo WhatsApp...','success');
+}
+
+/* ============================================================
+   Eventos
+   ============================================================ */
+weekSelect.addEventListener('change', e=>{
+  populateDaySelect(parseInt(e.target.value));
+  renderDay();
+});
+daySelect.addEventListener('change', renderDay);
+document.getElementById('waBtn').addEventListener('click', sendWhatsApp);
+document.getElementById('editBtn').addEventListener('click', openEditor);
+document.getElementById('closeModal').addEventListener('click', closeEditor);
+document.getElementById('cancelBtn').addEventListener('click', closeEditor);
+document.getElementById('saveBtn').addEventListener('click', saveEditor);
+document.getElementById('resetBtn').addEventListener('click', resetDay);
+modal.addEventListener('click', e=>{ if(e.target===modal) closeEditor(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeEditor(); });
+
+/* ============================================================
+   Init: seleciona semana atual ou primeira semana
+   ============================================================ */
+(function init(){
+  const today = new Date();
+  let weekIdx = 0;
+  for(let i=0;i<WEEKS.length;i++){
+    const last = WEEKS[i][WEEKS[i].length-1];
+    if(today <= last){ weekIdx = i; break; }
+  }
+  weekSelect.value = weekIdx;
+  populateDaySelect(weekIdx);
+  // Seleciona dia atual se estiver na semana
+  const todayK = dateKey(today);
+  if([...daySelect.options].some(o=>o.value===todayK)){
+    daySelect.value = todayK;
+  }
+  renderDay();
+})();
+</script>
+</body>
+</html>
